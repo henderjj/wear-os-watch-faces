@@ -39,6 +39,9 @@ jobs:
       - name: Install Python packages
         run: python -m pip install -r tools/requirements.txt
 
+      - name: Check faces use the template's Gradle versions
+        run: python tools/check_gradle_versions.py
+
       - name: Lint and validate against the official schema
         run: |
           set -euo pipefail
