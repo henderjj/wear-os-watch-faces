@@ -27,7 +27,7 @@ Guidance for Claude when working in this repository of Wear OS watch faces. The 
 - **Commit generated files with the scripts that made them.** CI rebuilds each face and fails if the committed images, XML or strings differ from a fresh build. CI pins `numpy` and `pillow` in `tools/requirements.txt`, so use the same versions locally.
 - Sandboxes usually can't reach Gradle or Maven, so the owner builds and installs. Ask for `logcat` output (see `docs/install-on-galaxy-watch.md`) when something fails on the watch.
 
-- **Keep the Gradle setup identical** in `templates/analog` and every face (`gradle/` and the `plugins` block of `settings.gradle.kts`). `tools/check_gradle_versions.py` enforces it in CI. When you bump versions, check the Android Gradle plugin release notes for the Gradle version it needs.
+- **Keep the Gradle setup identical** in `templates/analog` and every face (`gradle/` and the `plugins` block of `settings.gradle.kts`). `tools/check_gradle_versions.py` enforces it in CI. When you bump versions, use the latest Android Gradle plugin and the latest Gradle release (https://services.gradle.org/versions/current), not just the minimum the plugin needs, because Android Studio recommends upgrading to the latest Gradle minor version.
 
 ## Adding a face
 1. Run `python tools/new_face.py <slug> "<Name>"`.
