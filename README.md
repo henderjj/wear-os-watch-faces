@@ -21,6 +21,7 @@ Watch faces for Wear OS, built with Claude, along with the guides and scripts us
 ├── tools/                       shared scripts (Python 3.9+, numpy, pillow)
 │   ├── validate_wff.py          checks XML against Google's official schema
 │   ├── check_generated.py       checks committed images/XML match a fresh rebuild
+│   ├── check_gradle_versions.py checks every face uses the template's Gradle versions
 │   ├── wff_lint.py              checks the schema can't do (nested settings, missing images…)
 │   ├── wff_sim.py               renders a face from its XML for previews and tests
 │   └── new_face.py              starts a new face from the template
@@ -76,11 +77,13 @@ This creates `faces/moon-phase/` with its own package name, so it installs along
 - **Generated files aren't edited by hand.** Where a face has a `tools/` folder, its `watchface.xml`, `strings.xml` and images come from those scripts. Change the scripts and rebuild.
 - **Before each install or release:** run `validate_wff.py` and `wff_lint.py` (a face's `build.py` may do the lint for you), and increase `versionCode` and `versionName` in `watchface/build.gradle.kts`.
 - **Changes go through pull requests.** `main` is protected, and the **Checks** workflow runs on every PR and every push to `main`. For each face and the template it:
+  - checks every face uses the same Gradle setup as the template
   - lints the XML and validates it against Google's schema
   - rebuilds every face that has a `tools/build.py` and runs that face's own checks
   - fails if the committed images or XML differ from a fresh build
 
   Each run's preview renders are attached as a downloadable **previews** artifact.
+- **Gradle versions live in `templates/analog`.** New faces copy them, so they open in Android Studio without an upgrade prompt. Dependabot opens one weekly PR that updates the template and every face together. If Android Studio still offers an upgrade, apply it to one face, copy the same changes (`gradle/`, and the `plugins` block in `settings.gradle.kts`) to the template and the other faces, and run `python tools/check_gradle_versions.py`.
 - **Releases** can be tagged as `<face>-v<version>`, for example `earth-day-night-v1.2.1`.
 
 ## Licences

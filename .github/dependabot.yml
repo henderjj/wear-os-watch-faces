@@ -1,0 +1,17 @@
+# Keeps the Gradle setup current so Android Studio doesn't ask to upgrade it.
+# One grouped PR updates the Android Gradle plugin, the Gradle wrapper and the
+# foojay plugin in the template and every face together, which keeps
+# tools/check_gradle_versions.py passing. New faces copy templates/analog.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directories:
+      - /templates/*
+      - /faces/*
+    schedule:
+      interval: weekly
+    groups:
+      gradle:
+        patterns: ["*"]
+    commit-message:
+      prefix: "Gradle"
