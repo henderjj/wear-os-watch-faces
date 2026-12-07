@@ -2,7 +2,15 @@
 
 It reads the generated watchface.xml directly, so previews exercise the real file:
 UserConfigurations (List/Boolean), Condition/Compare/Default, Transform (alpha, angle),
-Variant (AMBIENT), renderMode MASK clipping, PartImage and AnalogClock hands.
+Variant (AMBIENT), renderMode MASK clipping, PartImage, PartAnimatedImage and AnalogClock hands.
+
+Animations: by default a PartAnimatedImage shows its beforePlaying state (HIDE draws
+nothing; FIRST_FRAME, DO_NOTHING and THUMBNAIL draw the first frame or the thumbnail).
+Pass anim_frame=<n> to show frame n of every animation whose trigger has fired:
+ON_VISIBLE always fires, TAP fires only with tapped=True.
+
+Sim(..., draw=False) skips the pixel work and only records what would be drawn, for
+fast logic checks: `placed` lists (resource, x, y, alpha) of every visible PartImage.
 
 Usage: python3 -I wff_sim.py <watchface.xml> <drawable_dir> <out.png> <ISO local time> <utc offset h> [key=value ...] [ambient]
 """
@@ -16,6 +24,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 _cache = {}
+_trees = {}
 captured = {}
 
 
@@ -26,6 +35,21 @@ def load(d, res, w, h):
         if im.size != (w, h):
             im = im.resize((w, h), Image.BILINEAR)
         _cache[key] = np.asarray(im, np.float32) / 255.0
+    return _cache[key]
+
+
+def load_frames(d, res, w, h):
+    key = ("anim", res, w, h)
+    if key not in _cache:
+        im = Image.open(f"{d}/{res}.webp")
+        frames = []
+        for i in range(getattr(im, "n_frames", 1)):
+            im.seek(i)
+            f = im.convert("RGBA")
+            if f.size != (w, h):
+                f = f.resize((w, h), Image.BILINEAR)
+            frames.append(np.asarray(f, np.float32) / 255.0)
+        _cache[key] = frames
     return _cache[key]
 
 
@@ -57,10 +81,17 @@ def rotate(layer, angle, px, py):
 
 
 class Sim:
-    def __init__(self, xml, drawable, local, offset_h, config, ambient):
-        self.root = ET.parse(xml).getroot()
+    def __init__(self, xml, drawable, local, offset_h, config, ambient, anim_frame=None, tapped=False, draw=True):
+        if xml not in _trees:
+            _trees[xml] = ET.parse(xml).getroot()
+        self.root = _trees[xml]
         self.d = drawable
         self.local = local
+        self.anim_frame = anim_frame
+        self.tapped = tapped
+        self.draw = draw
+        self.placed = []
+        self.origin = [(0, 0, 1.0)]  # (x, y, alpha) of the current Group
         self.utc = local - dt.timedelta(hours=offset_h)
         self.ambient = ambient
         self.drawn = []
@@ -83,6 +114,12 @@ class Sim:
             "DAY_OF_WEEK": local.isoweekday() % 7 + 1,  # Sunday = 1
             "DAY": local.day,
             "MONTH": local.month,
+            "YEAR": local.year,
+            "HOUR_0_23": local.hour,
+            "HOUR_1_12": (local.hour - 1) % 12 + 1,
+            "MINUTE": local.minute,
+            "SECOND": local.second,
+            "SECONDS_IN_DAY": local.hour * 3600 + local.minute * 60 + local.second,
         }
 
     # --- expressions
@@ -91,7 +128,7 @@ class Sim:
             return str(self.sources[m.group(1)])
         py = re.sub(r"\[([A-Z_0-9]+)\]", sub, expr).replace("&&", " and ").replace("||", " or ")
         ns = {"sin": math.sin, "cos": math.cos, "acos": math.acos, "sqrt": math.sqrt, "abs": abs,
-              "rad": math.radians, "deg": math.degrees, "floor": math.floor,
+              "rad": math.radians, "deg": math.degrees, "floor": math.floor, "round": round,
               "clamp": lambda x, a, b: min(max(float(x), a), b)}
         return eval(py, {"__builtins__": {}}, ns)
 
@@ -122,7 +159,7 @@ class Sim:
     # --- rendering
     def render(self):
         W, H = int(self.root.get("width")), int(self.root.get("height"))
-        canvas = np.zeros((H, W, 4), np.float32)
+        canvas = np.zeros((H, W, 4), np.float32) if self.draw else np.zeros((1, 1, 4), np.float32)
         canvas[..., 3] = 1
         self.children(self.root.find("Scene"), canvas)
         return canvas
@@ -131,7 +168,7 @@ class Sim:
         """Draw parent's children into layer, applying MASK children as a clip."""
         kids = list(parent)
         masks = [k for k in kids if k.get("renderMode") in ("MASK", "ALL")]
-        if not masks:
+        if not masks or not self.draw:
             for k in kids:
                 self.element(k, layer)
             return
@@ -151,12 +188,53 @@ class Sim:
             x, y, w, h = (int(el.get(k)) for k in ("x", "y", "width", "height"))
             res = el.find("Image").get("resource")
             self.drawn.append(res)
+            ox, oy, oa = self.origin[-1]
+            a = self.attr_alpha(el)
+            if a * oa > 0:
+                self.placed.append((res, ox + x, oy + y, a * oa))
+            if not self.draw:
+                return
             img = self.tint(el, load(self.d, res, w, h))
-            over(layer, img, x, y, self.attr_alpha(el))
+            over(layer, img, x, y, a)
+        elif tag == "PartAnimatedImage":
+            x, y, w, h = (int(el.get(k)) for k in ("x", "y", "width", "height"))
+            ctl, src = el.find("AnimationController"), el.find("AnimatedImage")
+            res = src.get("resource")
+            self.drawn.append(res)
+            triggers = ctl.get("play").split()
+            fired = "ON_VISIBLE" in triggers or ("TAP" in triggers and self.tapped)
+            if fired and self.anim_frame is not None:
+                frame = self.anim_frame
+            else:
+                state = ctl.get("beforePlaying", "DO_NOTHING")
+                if state == "HIDE":
+                    return
+                if state == "THUMBNAIL" and src.get("thumbnail"):
+                    if self.draw:
+                        over(layer, self.tint(el, load(self.d, src.get("thumbnail"), w, h)), x, y, self.attr_alpha(el))
+                    return
+                frame = 0
+            ox, oy, oa = self.origin[-1]
+            a = self.attr_alpha(el)
+            if a * oa > 0:
+                self.placed.append((f"{res}#{frame}", ox + x, oy + y, a * oa))
+            if not self.draw:
+                return
+            frames = load_frames(self.d, res, w, h)
+            over(layer, self.tint(el, frames[min(frame, len(frames) - 1)]), x, y, a)
         elif tag == "Group":
             x, y, w, h = (int(el.get(k)) for k in ("x", "y", "width", "height"))
+            ox, oy, oa = self.origin[-1]
+            ga = self.attr_alpha(el)
+            if not self.draw:
+                self.origin.append((ox + x, oy + y, oa * ga))
+                self.children(el, layer)
+                self.origin.pop()
+                return
             sub = np.zeros((h, w, 4), np.float32)
+            self.origin.append((ox + x, oy + y, oa * ga))
             self.children(el, sub)
+            self.origin.pop()
             ang = float(el.get("angle", 0))
             for t in el.findall("Transform"):
                 if t.get("target") == "angle":
@@ -182,7 +260,7 @@ class Sim:
             if not active and el.find("Default") is not None:
                 self.children(el.find("Default"), layer)
         elif tag == "AnalogClock":
-            if self.attr_alpha(el) == 0:
+            if self.attr_alpha(el) == 0 or not self.draw:
                 return
             t = self.local
             angles = {"HourHand": (t.hour % 12 + t.minute / 60 + t.second / 3600) * 30,
@@ -215,9 +293,9 @@ def to_image(canvas):
     return bg
 
 
-def run(xml, d, iso, off, config=None, ambient=False):
+def run(xml, d, iso, off, config=None, ambient=False, **kw):
     local = dt.datetime.fromisoformat(iso)
-    s = Sim(xml, d, local, off, config or {}, ambient)
+    s = Sim(xml, d, local, off, config or {}, ambient, **kw)
     return to_image(s.render()), s
 
 

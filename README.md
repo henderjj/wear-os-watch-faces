@@ -7,6 +7,7 @@ Watch faces for Wear OS, built with Claude, along with the guides and scripts us
 | | Face | Description | Version |
 |---|---|---|---|
 | <img src="faces/earth-day-night/watchface/src/main/res/drawable-nodpi/preview.png" width="120" alt="Earth Day & Night"> | **[Earth Day & Night](faces/earth-day-night/)** | The Earth from space with live daylight, twilight and city lights at night. Day and date windows, four hand styles, colour options, and 15 views of the globe around the world. | 1.4.2 (WFF v1) |
+| <img src="faces/new-year-countdown/watchface/src/main/res/drawable-nodpi/preview.png" width="120" alt="New Year Countdown"> | **[New Year Countdown](faces/new-year-countdown/)** | A digital countdown to midnight on New Year's Eve over a night-time skyline. Realistic fireworks play at midnight, and whenever you tap the screen. 12/24-hour setting. | 1.0.0 (WFF v1) |
 
 ## Repository layout
 
@@ -27,7 +28,8 @@ Watch faces for Wear OS, built with Claude, along with the guides and scripts us
 ├── templates/
 │   └── analog/                  Google's SimpleAnalog sample, the starting point for new faces
 ├── faces/
-│   └── earth-day-night/         one folder per watch face (a complete Android Studio project)
+│   ├── earth-day-night/         one folder per watch face (a complete Android Studio project)
+│   └── new-year-countdown/
 └── licenses/                    licence texts for third-party material
 ```
 
