@@ -37,14 +37,14 @@ The rows switch on `R` and the day of the year:
 The show itself is the `SHOW` list in `fireworks.py`: burst time, position, kind (`peony`, `chrysanthemum`, `willow`, `ring`, `double`, `crackle`), colours and size. The random seed is in `params.py`.
 
 ## 4. Layers
-From the back: `sky.png` (gradient and stars), the fireworks, `skyline.png` (so rockets rise from behind the buildings), the date, the time (a `ListConfiguration` for 12/24-hour, with the final-ten-seconds `Condition` inside each option), then the countdown or the New Year's Day greeting.
+From the back: `sky.png` (gradient and stars), the fireworks, `skyline.png` (so rockets rise from behind the buildings), the date, the time (a `ListConfiguration` for 12/24-hour, with the final-ten-seconds `Condition` inside each option; the 12-hour option adds AM/PM just right of the minutes, outside the centred row), then the countdown or the New Year's Day greeting.
 
 ## 5. Scripts
 | Script | Makes |
 |---|---|
 | `params.py` | sizes, colours, row positions, fireworks settings |
 | `background.py` | `sky.png`, `skyline.png` |
-| `text_assets.py` | digits, words, weekdays and months, with a soft shadow; `generated/text_layout.json` |
+| `text_assets.py` | digits, words, weekdays and months, with a soft shadow; the 12h/24h option icons; `generated/text_layout.json` |
 | `fireworks.py` | `fireworks.webp` (add `--stills <dir>` to save every frame as PNG) |
 | `make_xml.py` | `res/raw/watchface.xml`, `res/values/strings.xml` |
 | `check_countdown.py` | checks the date, time and countdown at about 9,000 moments, including every second around midnight in leap and non-leap years, and that each `Condition` has exactly one true `Compare` |

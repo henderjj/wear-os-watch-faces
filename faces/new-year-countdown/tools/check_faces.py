@@ -13,9 +13,9 @@ from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 XML, D, OUT = sys.argv[1:4]
 SCENES = [
-    ("countdown", "2026-12-07T10:08:32", {}, {}),
+    ("countdown", "2026-12-07T22:08:32", {}, {}),
     ("tap_fireworks", "2026-12-07T10:08:32", {}, {"anim_frame": 66, "tapped": True}),
-    ("24_hour", "2026-12-07T21:45:09", {"clock": "24"}, {}),
+    ("24_hour", "2026-12-07T22:08:32", {"clock": "24"}, {}),
     ("one_day", "2026-12-30T09:15:00", {}, {}),
     ("new_years_eve", "2026-12-31T22:30:00", {}, {}),
     ("final_ten", "2026-12-31T23:59:53", {}, {}),

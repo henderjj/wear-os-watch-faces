@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 GEN = os.path.join(HERE, "generated")
 sys.path.insert(0, HERE)
-from params import DAYS, MONTHS, SETS, WORDS  # noqa: E402
+from params import DAYS, GOLD, ICON_SIZE, MONTHS, OPTION_ICONS, SETS, WORDS  # noqa: E402
 
 SS = 4          # supersampling
 MARGIN = 5      # room for the shadow around every image
@@ -48,6 +48,20 @@ def render(font, text, track, colour, cell_w=None):
     rgb = np.array(colour, np.float32)[None, None, :] * (fg / np.maximum(a, 1e-6))[..., None]
     img = np.dstack([rgb, a * 255])
     return Image.fromarray(np.clip(np.round(img), 0, 255).astype(np.uint8), "RGBA")
+
+
+def option_icon(font_path, text):
+    """Round Customise icon: the option's name in gold on a dark disc with a gold ring."""
+    n = ICON_SIZE * SS
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    ring = 3 * SS
+    d.ellipse([0, 0, n - 1, n - 1], fill=GOLD + (255,))
+    d.ellipse([ring, ring, n - 1 - ring, n - 1 - ring], fill=(10, 16, 42, 255))
+    font = ImageFont.truetype(font_path, int(ICON_SIZE * 0.42) * SS)
+    l, t, r, b = d.textbbox((0, 0), text, font=font)
+    d.text(((n - (r - l)) / 2 - l, (n - (b - t)) / 2 - t), text, font=font, fill=GOLD + (255,))
+    return img.resize((ICON_SIZE, ICON_SIZE), Image.LANCZOS)
 
 
 def main():
@@ -96,6 +110,8 @@ def main():
         pad.paste(img, (0, 0))                              # left-aligned
         pad.save(f"{out}/mon_{i}.png", optimize=True)
     layout["weekday_w"], layout["month_w"] = wd_w, mo_w
+    for res, text in OPTION_ICONS.items():
+        option_icon(font_path, text).save(f"{out}/{res}.png", optimize=True)
     os.makedirs(GEN, exist_ok=True)
     json.dump(layout, open(os.path.join(GEN, "text_layout.json"), "w"), indent=1)
 
