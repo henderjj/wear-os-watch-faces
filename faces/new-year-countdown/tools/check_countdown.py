@@ -20,10 +20,11 @@ import wff_sim  # noqa: E402
 from params import DAYS, MIDNIGHT_SHOW_S, MONTHS  # noqa: E402
 
 XML, D = sys.argv[1], sys.argv[2]
-WORD = {"w_until": "UNTIL", "w_days": "DAYS", "w_day": "DAY", "w_eve": "EVE", "w_happy": "HAPPY"}
+WORD = {"w_until": "UNTIL", "w_days": "DAYS", "w_day": "DAY", "w_eve": "EVE", "w_happy": "HAPPY",
+        "w_am": "AM", "w_pm": "PM"}
 ROWS = {"date": "date", "wd": "date", "mon": "date", "time": "time", "giant": "time", "label": "label",
         "w_until": "label", "days": "days", "w_days": "days", "w_day": "days", "w_eve": "days",
-        "w_happy": "days", "hms": "hms"}
+        "w_happy": "days", "hms": "hms", "w_am": "time", "w_pm": "time"}
 STATIC = {"sky", "skyline"}
 
 
@@ -70,7 +71,7 @@ def expected(t, clock, ambient):
     if doy > 1 and 1 <= R <= 10:
         e["time"] = [f"G{R}"]
     elif clock == "12":
-        e["time"] = [f"{(t.hour - 1) % 12 + 1}:{t.minute:02d}"]
+        e["time"] = [f"{(t.hour - 1) % 12 + 1}:{t.minute:02d}", "AM" if t.hour < 12 else "PM"]
     else:
         e["time"] = [f"{t.hour:02d}:{t.minute:02d}"]
     if doy == 1:

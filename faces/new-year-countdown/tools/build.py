@@ -49,12 +49,12 @@ def main():
     xml = os.path.join(RES, "raw", "watchface.xml")
     run("make_xml.py", xml, os.path.join(RES, "values", "strings.xml"))
 
-    # Preview in the watch-face picker: 10:08:32 on 7 December, with the fireworks mid-show
+    # Preview in the watch-face picker: 22:08:32 (PREVIEW_TIME) on 7 December, with the fireworks mid-show
     sys.path.insert(0, SHARED)
     import wff_sim
     from params import PREVIEW_FRAME
     from PIL import Image, ImageDraw
-    img, _ = wff_sim.run(xml, DRAWABLE, "2026-12-07T10:08:32", 0, anim_frame=PREVIEW_FRAME, tapped=True)
+    img, _ = wff_sim.run(xml, DRAWABLE, "2026-12-07T22:08:32", 0, anim_frame=PREVIEW_FRAME, tapped=True)
     mask = Image.new("L", img.size, 0)
     ImageDraw.Draw(mask).ellipse([0, 0, img.width - 1, img.height - 1], fill=255)
     out = Image.new("RGBA", img.size, (0, 0, 0, 0))

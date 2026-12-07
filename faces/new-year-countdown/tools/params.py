@@ -34,7 +34,12 @@ WORDS = {
     "w_day": ("DAY", "days"),
     "w_eve": ("NEW YEAR’S EVE", "days"),
     "w_happy": ("HAPPY NEW YEAR", "days"),
+    "w_am": ("AM", "label"),
+    "w_pm": ("PM", "label"),
 }
+# Icons for the Clock options in Customise: drawable -> text
+OPTION_ICONS = {"opt_clock_12": "12h", "opt_clock_24": "24h"}
+ICON_SIZE = 96
 
 # Vertical centres of the rows (canvas px)
 ROW_DATE = 92

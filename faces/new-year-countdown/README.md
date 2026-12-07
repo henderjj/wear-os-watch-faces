@@ -4,7 +4,7 @@ A digital watch face that counts down to midnight on New Year's Eve, local time,
 
 ![The face at key moments](images/moments.png)
 
-- **Version:** 1.0.0 (versionCode 1)
+- **Version:** 1.1.0 (versionCode 2)
 - **Package:** `io.github.henderjj.watchface.newyearcountdown`
 - **Watch Face Format:** version 1, so it runs on Wear OS 4 and later. Built for the Galaxy Watch 6.
 
@@ -14,7 +14,7 @@ A digital watch face that counts down to midnight on New Year's Eve, local time,
 Open this folder (`faces/new-year-countdown`) in Android Studio, then follow [docs/install-on-galaxy-watch.md](../../docs/install-on-galaxy-watch.md).
 
 ## What you'll see
-- **Date and time** at the top, for example MON 7 DEC over a large 10:08.
+- **Date and time** at the top, for example MON 7 DEC over a large 10:08 PM (or 22:08 with the 24-hour clock).
 - **The countdown** below it: UNTIL 2027, the days left (24 DAYS, then 1 DAY, then NEW YEAR'S EVE on the 31st) and the hours, minutes and seconds.
 - **The final ten seconds:** a large gold 10, 9, 8 … 1 replaces the time.
 - **Midnight:** HAPPY NEW YEAR 2027, and the fireworks play on repeat for the first 15 minutes of 1 January. If your wrist is down at midnight, they start when you raise it. The greeting stays all day on 1 January, and the countdown to the next year starts on 2 January.
@@ -30,7 +30,7 @@ Long-press the face and tap **Customise**, or use the Galaxy Wearable app on you
 
 | Setting | Options |
 |---|---|
-| Clock | 12-hour (default) or 24-hour |
+| Clock format (12/24-hour) | 12-hour, with AM/PM beside the time (default), or 24-hour. Each option has a 12h/24h icon. |
 
 The date always uses English capitals, whatever language the watch is set to.
 
@@ -44,6 +44,7 @@ python ../../tools/validate_wff.py watchface/src/main/res/raw/watchface.xml --ve
 The build takes about four minutes, mostly the fireworks simulation and the countdown check. Then increase `versionCode` in `watchface/build.gradle.kts` and install.
 
 ## Version history
+- **1.1.0** (versionCode 2): the Customise setting is now called "Clock format (12/24-hour)", and its options show icons and examples. The 12-hour clock shows AM/PM, and the preview time is 22:08, so the two formats look different while you choose.
 - **1.0.0** (versionCode 1): first release. Date, time, countdown with a final ten seconds, HAPPY NEW YEAR on 1 January, fireworks at midnight and on tap, 12/24-hour setting.
 
 ## Credits
