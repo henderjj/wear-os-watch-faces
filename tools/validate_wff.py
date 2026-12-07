@@ -20,6 +20,11 @@ EXTERNAL = os.path.join(REPO, "external")
 WF = os.path.join(EXTERNAL, "watchface")
 SPEC = os.path.join(WF, "third_party", "wff", "specification")
 CLASSES = os.path.join(EXTERNAL, "wff-validator-classes")
+# Pinned google/watchface commit, so an upstream change can't break CI overnight.
+# To update: change this, run the script once, and check every face still passes.
+PIN = "111c649240761936879f559d4b55effbcf631696"
+# Where the validator loads its XSDs from: older commits used /docs.zip, newer ones the second path.
+DOCS_ZIPS = ["docs.zip", os.path.join("watch_face_format_validation", "docs.zip")]
 
 
 def find_jdk_tool(name):
@@ -40,25 +45,40 @@ def find_jdk_tool(name):
     sys.exit(f"Couldn't find '{name}'. Install Android Studio or a JDK, or set JAVA_HOME.")
 
 
+def git(*args):
+    return subprocess.run(["git", "-C", WF, *args], check=True, capture_output=True, text=True).stdout.strip()
+
+
 def ensure_validator():
-    if not os.path.isdir(SPEC):
+    if not os.path.isdir(os.path.join(WF, ".git")):
         os.makedirs(EXTERNAL, exist_ok=True)
         print("Cloning google/watchface (first run only)...")
         subprocess.run(["git", "clone", "--depth", "1", "https://github.com/google/watchface.git", WF], check=True)
-    marker = os.path.join(CLASSES, "docs.zip")
-    if os.path.isfile(marker):
+    if git("rev-parse", "HEAD") != PIN:
+        print(f"Checking out google/watchface {PIN[:7]}...")
+        git("fetch", "--depth", "1", "origin", PIN)
+        git("checkout", "--quiet", "--detach", PIN)
+        shutil.rmtree(CLASSES, ignore_errors=True)  # recompile for the new sources
+    marker = os.path.join(CLASSES, "pin.txt")
+    if os.path.isfile(marker) and open(marker).read().strip() == PIN:
         return
-    print("Compiling the validator (first run only)...")
+    print("Compiling the validator...")
+    shutil.rmtree(CLASSES, ignore_errors=True)
     os.makedirs(CLASSES, exist_ok=True)
     libs = os.path.join(SPEC, "validator", "libs", "*")
     sources = glob.glob(os.path.join(SPEC, "validator", "src", "**", "*.java"), recursive=True)
     subprocess.run([find_jdk_tool("javac"), "-nowarn", "-d", CLASSES, "-cp", libs, *sources], check=True)
     docs = os.path.join(SPEC, "documents")
-    with zipfile.ZipFile(marker, "w", zipfile.ZIP_DEFLATED) as z:  # the validator loads the XSDs from /docs.zip
-        for root, _, files in os.walk(docs):
-            for f in files:
-                full = os.path.join(root, f)
-                z.write(full, os.path.relpath(full, docs))
+    for name in DOCS_ZIPS:
+        path = os.path.join(CLASSES, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            for root, _, files in os.walk(docs):
+                for f in files:
+                    full = os.path.join(root, f)
+                    z.write(full, os.path.relpath(full, docs))
+    with open(marker, "w") as f:
+        f.write(PIN + "\n")
 
 
 def main():
