@@ -7,7 +7,9 @@ Variant (AMBIENT), renderMode MASK clipping, PartImage, PartAnimatedImage and An
 Animations: by default a PartAnimatedImage shows its beforePlaying state (HIDE draws
 nothing; FIRST_FRAME, DO_NOTHING and THUMBNAIL draw the first frame or the thumbnail).
 Pass anim_frame=<n> to show frame n of every animation whose trigger has fired:
-ON_VISIBLE always fires, TAP fires only with tapped=True.
+ON_VISIBLE always fires, TAP fires only with tapped=True (or tapped=<number of taps>).
+With tapped and no anim_frame, a tapped animation shows its afterPlaying state. An
+AnimatedImages container moves to its next image on each tap, which then plays.
 
 Sim(..., draw=False) skips the pixel work and only records what would be drawn, for
 fast logic checks: `placed` lists (resource, x, y, alpha) of every visible PartImage.
@@ -88,7 +90,7 @@ class Sim:
         self.d = drawable
         self.local = local
         self.anim_frame = anim_frame
-        self.tapped = tapped
+        self.taps = int(tapped)  # True = one tap; an int counts taps
         self.draw = draw
         self.placed = []
         self.origin = [(0, 0, 1.0)]  # (x, y, alpha) of the current Group
@@ -198,24 +200,35 @@ class Sim:
             over(layer, img, x, y, a)
         elif tag == "PartAnimatedImage":
             x, y, w, h = (int(el.get(k)) for k in ("x", "y", "width", "height"))
-            ctl, src = el.find("AnimationController"), el.find("AnimatedImage")
+            ctl = el.find("AnimationController")
+            # An AnimatedImages container switches to its next image on each tap (taken
+            # here as: the tap switches, then plays the new image).
+            many = el.find("AnimatedImages")
+            items = list(many) if many is not None else [el.find("AnimatedImage")]
+            src = items[self.taps % len(items)]
             res = src.get("resource")
             self.drawn.append(res)
             triggers = ctl.get("play").split()
-            fired = "ON_VISIBLE" in triggers or ("TAP" in triggers and self.tapped)
+            fired = "ON_VISIBLE" in triggers or ("TAP" in triggers and self.taps > 0)
+            ox, oy, oa = self.origin[-1]
+            a = self.attr_alpha(el)
             if fired and self.anim_frame is not None:
                 frame = self.anim_frame
             else:
-                state = ctl.get("beforePlaying", "DO_NOTHING")
+                # not played yet, or (anim_frame=None) finished playing
+                state = ctl.get("afterPlaying" if fired and self.anim_frame is None and self.taps > 0
+                                else "beforePlaying", "DO_NOTHING")
                 if state == "HIDE":
                     return
                 if state == "THUMBNAIL" and src.get("thumbnail"):
+                    thumb = src.get("thumbnail")
+                    self.drawn.append(thumb)
+                    if a * oa > 0:
+                        self.placed.append((thumb, ox + x, oy + y, a * oa))
                     if self.draw:
-                        over(layer, self.tint(el, load(self.d, src.get("thumbnail"), w, h)), x, y, self.attr_alpha(el))
+                        over(layer, self.tint(el, load(self.d, thumb, w, h)), x, y, a)
                     return
-                frame = 0
-            ox, oy, oa = self.origin[-1]
-            a = self.attr_alpha(el)
+                frame = -1 if state == "DO_NOTHING" and fired and self.taps > 0 else 0
             if a * oa > 0:
                 self.placed.append((f"{res}#{frame}", ox + x, oy + y, a * oa))
             if not self.draw:
