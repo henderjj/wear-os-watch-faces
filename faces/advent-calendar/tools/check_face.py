@@ -5,8 +5,9 @@ Usage: python3 -I check_face.py <watchface.xml> <drawable_dir> <out_dir>
 1. For every day of a normal year and a leap year, checks that each Condition has
    exactly one true Compare and that the right door is drawn (door 1 from January to
    1 December, then one door a day, and door 24 from Christmas Eve to New Year's Eve).
-2. Writes preview PNGs and contact sheets: sheet.png (key moments), opening.png (the
-   door swinging open, frame by frame) and doors.png (every door open on its picture).
+2. Checks that taps alternate: closed, opening, open, closing, closed.
+3. Writes preview PNGs and contact sheets: sheet.png (key moments), opening.png (the
+   door swinging open and shut, frame by frame) and doors.png (every door open).
 """
 import datetime as dt
 import os
@@ -16,11 +17,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..", "..", "tools")))
 import wff_sim  # noqa: E402
-from door import durations  # noqa: E402
+from params import CLOSE_STEPS, OPEN_STEPS, T_FRAME  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 XML, D, OUT = sys.argv[1:4]
-HOLD = durations().index(max(durations()))     # the frame where the door is held open
 
 
 def expected_door(day):
@@ -40,11 +40,22 @@ def check_dates():
                 want = expected_door(day)
                 shown = sorted({r for r, *_ in sim.placed if r.startswith(("door_", "amb_"))
                                 and not r.startswith("amb_markers")})
-                exp = [f"amb_{want:02d}"] if amb else [f"door_{want:02d}#0"]
+                exp = [f"amb_{want:02d}"] if amb else [f"door_{want:02d}_closed"]
                 assert shown == exp, f"{day} ambient={amb}: drew {shown}, expected {exp}"
                 n += 1
             day += dt.timedelta(days=1)
     print(f"check_face: the right door, and only one, on all {n // 2} dates (active and always-on)")
+
+
+def check_taps():
+    """Each tap switches animation: (taps, frame or None for 'finished') -> what's drawn."""
+    cases = [(0, None, "door_23_closed"), (1, 2, "door_23_open#2"), (1, None, "door_23_opened"),
+             (2, 1, "door_23_close#1"), (2, None, "door_23_closed"), (3, None, "door_23_opened")]
+    for taps, frame, want in cases:
+        _, sim = wff_sim.run(XML, D, "2026-12-23T10:08:32", 0, {}, False, draw=False, tapped=taps, anim_frame=frame)
+        shown = [r for r, *_ in sim.placed if r.startswith("door_")]
+        assert shown == [want], f"after {taps} taps (frame {frame}): drew {shown}, expected {want}"
+    print("check_face: taps alternate open and closed")
 
 
 def label(img, text):
@@ -63,18 +74,19 @@ def sheet(tiles, cols, name):
 
 SCENES = [
     ("closed", "2026-12-23T10:08:32", {}, {}),
-    ("opening", "2026-12-23T10:08:32", {}, {"anim_frame": 4, "tapped": True}),
-    ("open", "2026-12-23T10:08:32", {}, {"anim_frame": HOLD, "tapped": True}),
-    ("no_seconds", "2026-12-01T19:42:10", {"seconds": "FALSE"}, {"anim_frame": HOLD, "tapped": True}),
+    ("opening", "2026-12-23T10:08:32", {}, {"anim_frame": 3, "tapped": 1}),
+    ("open", "2026-12-23T10:08:32", {}, {"tapped": 1}),
+    ("no_seconds", "2026-12-01T19:42:10", {"seconds": "FALSE"}, {"tapped": 1}),
     ("ambient", "2026-12-23T10:08:32", {}, {"ambient": True}),
     ("november", "2026-11-14T15:50:00", {}, {}),
-    ("christmas_day", "2026-12-25T08:20:45", {}, {"anim_frame": HOLD, "tapped": True}),
+    ("christmas_day", "2026-12-25T08:20:45", {}, {"tapped": 3}),
     ("first_door", "2026-12-01T02:35:20", {}, {}),
 ]
 
 
 def main():
     check_dates()
+    check_taps()
     tiles = []
     for name, iso, cfg, kw in SCENES:
         kw = dict(kw)
@@ -85,17 +97,17 @@ def main():
         tiles.append(label(img.convert("RGB"), f"{name}  {iso[5:16].replace('T', ' ')}"))
     sheet(tiles, 4, "sheet.png")
 
-    frames = len(durations())
     tiles = []
-    for f in range(frames):
-        img, _ = wff_sim.run(XML, D, "2026-12-23T10:08:32", 0, {}, False, anim_frame=f, tapped=True)
-        tiles.append(label(img.convert("RGB"), f"frame {f} ({durations()[f]} ms)"))
-    sheet(tiles, 5, "opening.png")
+    for taps, steps, what in ((1, OPEN_STEPS, "opening"), (2, CLOSE_STEPS, "closing")):
+        for f in range(len(steps)):
+            img, _ = wff_sim.run(XML, D, "2026-12-23T10:08:32", 0, {}, False, anim_frame=f, tapped=taps)
+            tiles.append(label(img.convert("RGB"), f"tap {taps}, {what} frame {f} ({T_FRAME} ms)"))
+    sheet(tiles, 6, "opening.png")
 
     tiles = []
     for day in range(1, 25):
         img, _ = wff_sim.run(XML, D, f"2026-12-{day:02d}T10:08:32", 0, {"seconds": "FALSE"}, False,
-                             anim_frame=HOLD, tapped=True)
+                             tapped=1)
         tiles.append(label(img.convert("RGB").resize((300, 300), Image.LANCZOS), f"{day} December"))
     sheet(tiles, 6, "doors.png")
     print(f"check_face: previews in {OUT}")

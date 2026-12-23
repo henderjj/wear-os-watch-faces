@@ -15,19 +15,27 @@ One `Condition` has a `Compare` for each door, using the numeric `[MONTH]` and `
 WFF draws every true `Compare`, so these are mutually exclusive and cover every date, with no `Default`. `tools/check_face.py` checks every day of 2026 and of the leap year 2028, active and always-on, and fails if any `Condition` has other than one true `Compare` or the wrong door is drawn.
 
 ## 3. The door
-Each door is a `PartAnimatedImage` with an `AnimationController`:
+WFF v1 has no variables, so a tap can't flip a stored "open" flag. What it does have is `AnimatedImages`: a container of animations that switches to the next one on every tap. Each door is a `PartAnimatedImage` holding two:
 
 ```xml
-<AnimationController play="TAP" beforePlaying="FIRST_FRAME" afterPlaying="FIRST_FRAME" />
+<AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+<AnimatedImages change="TAP">
+  <AnimatedImage resource="door_23_close" format="WEBP" thumbnail="door_23_closed" />
+  <AnimatedImage resource="door_23_open" format="WEBP" thumbnail="door_23_opened" />
+</AnimatedImages>
 ```
 
-- Frame 0 is the closed door, so that's what you see before and after a tap. `FIRST_FRAME` (not `HIDE`) keeps the door drawn, so it can always be tapped.
-- The tap area is the animation's box, which covers the door and the space to its left where it swings open.
-- The animation has 13 frames: closed, 8 frames opening (to 104°), the open door, and 4 frames closing. WebP frames each have their own duration: 55 ms for the moving frames and 12 seconds for the open one. So the door is held open without storing extra frames.
+- Before the first tap, the closing animation is current and shows its thumbnail, the closed door.
+- Each tap switches to the other animation and plays it, so taps alternate: open, close, open …
+- After playing, `THUMBNAIL` holds that animation's end state: the open door on the picture, or the closed door.
+- The tap area is the animation's box, which covers the door and the space to its left where it swings open. The door is never hidden, so it can always be tapped.
+- Opening has 7 frames (closed to 104°) and closing 5, all 40 ms each. Version 1.0.0 used one animation with a 12-second frame for the hold, and on the watch the whole animation played very slowly, so the frames now have equal durations.
 - `tools/door.py` draws the door face (card colour, gold border, holly, the number in Mountains of Christmas), its plain back, and the hole behind it with the day's picture. Each frame maps the face (or the back, past 90°) onto the door's position in 3D with a perspective transform, hinged on the left edge and seen from the middle of the watch. The open door casts a soft shadow, and the cut in the board shows as a thin dark line.
 - The number sits 24 px above the door's centre so the hands' hub covers less of it.
 
-**Memory.** Google's memory-footprint check counts every frame of every animation (width × height × 4 bytes), including all 24 doors even though only one shows: 212 × 212 × 4 × 13 × 24 ≈ 56 MB, under the 100 MB active-mode limit. The box size, frame list and timing are in `params.py`, and `door.py` prints the total. Check it before adding frames or making the door bigger.
+The documentation doesn't say whether a tap switches and then plays the new animation, or plays the current one and switches afterwards. The face assumes the first. If instead the door flashes open and closes on the first tap, swap the two `AnimatedImage` lines in `make_xml.py`.
+
+**Memory.** Google's memory-footprint check counts every frame of every animation (width × height × 4 bytes), including all 24 days even though only one shows. Each day has 12 animation frames and 2 thumbnails: 212 × 212 × 4 × 14 × 24 ≈ 60 MB, under the 100 MB active-mode limit. The box size, frame list and timing are in `params.py`, and `door.py` prints the total. Check it before adding frames or making the door bigger.
 
 ## 4. Layers
 From the back: `board.png` (the calendar, with the hour markers), today's door, the hour and minute hands with their shadows, the second hand (inside a `BooleanConfiguration`), and the holly cap.
@@ -41,19 +49,19 @@ Always-on: the board, door animation, hand shadows and second hand have an `AMBI
 |---|---|
 | `params.py` | sizes, door geometry, animation timing, colours, hand sizes |
 | `pictures.py` | the 24 pictures, as flat shapes with outlines (`python3 -I pictures.py <dir> sheet.png` for a contact sheet). `PICTURES` lists them by day. |
-| `door.py` | `door_NN.webp` and `amb_NN.png` for every day (`--stills <dir>` saves every frame, `--days 23-24` limits the days) |
+| `door.py` | `door_NN_open.webp`, `door_NN_close.webp`, the `door_NN_closed.png` and `door_NN_opened.png` thumbnails, and `amb_NN.png` for every day (`--stills <dir>` saves every frame, `--days 23-24` limits the days) |
 | `background.py` | `board.png`, `amb_markers.png` |
 | `hands.py` | `hour.png`, `minute.png`, `second.png`, their shadows, `cap.png`, `generated/hands.json` |
 | `make_xml.py` | `res/raw/watchface.xml`, `res/values/strings.xml` |
-| `check_face.py` | the date check above, and previews in `tools/generated/previews/`: `sheet.png`, `opening.png` (every frame), `doors.png` (every door open) |
+| `check_face.py` | the date check above, a check that taps alternate open and closed, and previews in `tools/generated/previews/`: `sheet.png`, `opening.png` (every frame, opening then closing), `doors.png` (every door open) |
 | `build.py` | runs all of the above and writes `preview.png` (24 December, door half open) |
 
 To change a picture, edit its function in `pictures.py` and rebuild. To change the order, reorder `PICTURES`.
 
 ## 6. Things to check on the watch
 The simulator follows the documentation, but these can only be confirmed on a real watch:
-- tapping the door plays the animation, and tapping again replays it
-- the open frame really is held for 12 seconds (per-frame WebP durations)
+- the first tap opens the door and it stays open, and the next tap closes it
+- the door stays in whichever state you left it when the screen dims and wakes (it may reset to closed)
 - the door changes at midnight
 
 If something fails, capture `logcat` as described in [docs/install-on-galaxy-watch.md](../../docs/install-on-galaxy-watch.md).

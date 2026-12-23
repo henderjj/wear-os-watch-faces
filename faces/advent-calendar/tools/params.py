@@ -9,19 +9,21 @@ DOOR_X, DOOR_Y = CENTER - DOOR_W // 2, CENTER - DOOR_H // 2
 NUMBER_RAISE = 24       # the number sits this far above the door's centre, clear of the hands' hub
 PIC_INSET = 8           # the picture behind the door sits this far inside the opening
 
-# The door animation (one animated WebP per day). The opened door swings out to the
+# The door animations (animated WebPs, two per day). The opened door swings out to the
 # left of the opening and grows a little in perspective, so the animation's box is
 # bigger than the door. Google's memory-footprint check counts every frame as
-# width x height x 4 bytes, summed over all 24 animations, against a 100 MB limit.
+# width x height x 4 bytes, summed over all 48 animations and their thumbnails, against
+# a 100 MB limit.
 OPEN_DEG = 104          # how far the door swings open
 EYE = 1000              # viewer distance in canvas px, for the perspective
 ANIM_PAD_L, ANIM_PAD_R, ANIM_PAD_Y = 58, 4, 18
 ANIM_X, ANIM_Y = DOOR_X - ANIM_PAD_L, DOOR_Y - ANIM_PAD_Y
 ANIM_W, ANIM_H = DOOR_W + ANIM_PAD_L + ANIM_PAD_R, DOOR_H + 2 * ANIM_PAD_Y
-# Frame timing in ms: closed, opening (one entry per frame), held open, closing
-OPEN_STEPS = [0.10, 0.24, 0.40, 0.57, 0.73, 0.86, 0.95, 1.0]     # fraction of OPEN_DEG
-CLOSE_STEPS = [0.80, 0.55, 0.30, 0.10]
-T_CLOSED, T_STEP, T_HOLD = 60, 55, 12000
+# Each door has two animations: opening (closed -> open) and closing (open -> closed).
+# Each tap switches to the other one. Every frame shows for T_FRAME ms.
+OPEN_STEPS = [0.0, 0.14, 0.33, 0.54, 0.74, 0.90, 1.0]   # fraction of OPEN_DEG, per frame
+CLOSE_STEPS = [1.0, 0.80, 0.54, 0.26, 0.0]
+T_FRAME = 40
 
 # Door colours, cycling through the days: (card, darker edge, border line)
 DOOR_STYLES = [
@@ -42,5 +44,5 @@ SHADOW_OFFSET = (3, 5)
 
 SEED = 1224
 
-# The picker preview shows 24 December with the door part-way open (this frame)
-PREVIEW_FRAME = 5
+# The picker preview shows 24 December with the door part-way open (this opening frame)
+PREVIEW_FRAME = 4

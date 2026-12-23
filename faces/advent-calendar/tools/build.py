@@ -54,7 +54,7 @@ def main():
     from PIL import Image, ImageDraw
     from params import PREVIEW_FRAME
     img, _ = wff_sim.run(xml, DRAWABLE, "2026-12-24T10:08:32", 0, {"seconds": "TRUE"},
-                         anim_frame=PREVIEW_FRAME, tapped=True)
+                         anim_frame=PREVIEW_FRAME, tapped=1)
     mask = Image.new("L", img.size, 0)
     ImageDraw.Draw(mask).ellipse([0, 0, img.width - 1, img.height - 1], fill=255)
     out = Image.new("RGBA", img.size, (0, 0, 0, 0))

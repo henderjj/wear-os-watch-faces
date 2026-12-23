@@ -1,10 +1,16 @@
-"""Today's door: one animated WebP per day, plus a dim always-on version.
+"""Today's door: an opening and a closing animation per day, plus stills and a dim
+always-on version.
 
-Usage: python3 -I door.py <font> <out_dir> [--stills <dir>]
+Usage: python3 -I door.py <font> <out_dir> [--stills <dir>] [--days 23-24]
 
-Each animation starts on the closed door (the frame shown before a tap), swings the
-door open on its left hinge in perspective, holds it open on the day's picture, then
-swings it shut. The frame list and timing are in params.py.
+For day NN it writes:
+    door_NN_open.webp    the door swinging open on its left hinge, in perspective
+    door_NN_close.webp   the door swinging shut
+    door_NN_closed.png   the closed door (thumbnail: shown before the first tap, and
+                         after the closing animation)
+    door_NN_opened.png   the open door on the day's picture (shown after opening)
+    amb_NN.png           the always-on door outline and number
+The frame lists and timing are in params.py.
 """
 import argparse
 import math
@@ -19,7 +25,7 @@ sys.path.insert(0, HERE)
 import pictures  # noqa: E402
 from params import (ANIM_H, ANIM_PAD_L, ANIM_PAD_Y, ANIM_W, ANIM_X, ANIM_Y, CENTER, CLOSE_STEPS,  # noqa: E402
                     CREAM, DOOR_H, DOOR_STYLES, DOOR_W, DOOR_X, DOOR_Y, EYE, GOLD, GOLD_DARK, NUMBER_RAISE,
-                    OPEN_DEG, OPEN_STEPS, PIC_INSET, SEED, SS, T_CLOSED, T_HOLD, T_STEP)
+                    OPEN_DEG, OPEN_STEPS, PIC_INSET, SEED, SS, T_FRAME)
 
 DW, DH = DOOR_W * SS, DOOR_H * SS
 AW, AH = ANIM_W * SS, ANIM_H * SS
@@ -201,13 +207,8 @@ def frame(theta, face, back, hole):
     return out.resize((ANIM_W, ANIM_H), Image.LANCZOS)
 
 
-def frame_angles():
-    th = math.radians(OPEN_DEG)
-    return [0.0] + [f * th for f in OPEN_STEPS] + [f * th for f in CLOSE_STEPS]
-
-
-def durations():
-    return [T_CLOSED] + [T_STEP] * (len(OPEN_STEPS) - 1) + [T_HOLD] + [T_STEP] * len(CLOSE_STEPS)
+def angles(steps):
+    return [f * math.radians(OPEN_DEG) for f in steps]
 
 
 def ambient(font_path, day):
@@ -221,7 +222,7 @@ def ambient(font_path, day):
 
 def check_bounds():
     th = math.radians(OPEN_DEG)
-    pts = [p for f in OPEN_STEPS + CLOSE_STEPS for p in door_quad(f * th)]
+    pts = [p for f in OPEN_STEPS + CLOSE_STEPS if f > 0 for p in door_quad(f * th)]
     xs, ys = [p[0] / SS for p in pts], [p[1] / SS for p in pts]
     assert min(xs) >= 0 and max(xs) <= ANIM_W and min(ys) >= 0 and max(ys) <= ANIM_H, \
         f"door leaves the animation box: x {min(xs):.1f}..{max(xs):.1f}, y {min(ys):.1f}..{max(ys):.1f}"
@@ -236,24 +237,31 @@ def main():
     a = ap.parse_args()
     check_bounds()
     lo, hi = (int(x) for x in a.days.split("-"))
-    angles, dur = frame_angles(), durations()
     total = 0
     for day in range(lo, hi + 1):
         face, back, hole = door_face(a.font, day), door_back(day), opening(day)
-        frames = [frame(t, face, back, hole) for t in angles]
-        path = os.path.join(a.out, f"door_{day:02d}.webp")
-        frames[0].save(path, save_all=True, append_images=frames[1:], duration=dur, loop=1, lossless=False,
-                       quality=88, method=6, alpha_quality=100, minimize_size=False, allow_mixed=False)
+        cache = {}
+        for kind, steps in (("open", OPEN_STEPS), ("close", CLOSE_STEPS)):
+            frames = []
+            for t in angles(steps):
+                if t not in cache:
+                    cache[t] = frame(t, face, back, hole)
+                frames.append(cache[t])
+            path = os.path.join(a.out, f"door_{day:02d}_{kind}.webp")
+            frames[0].save(path, save_all=True, append_images=frames[1:], duration=T_FRAME, loop=1, lossless=False,
+                           quality=88, method=6, alpha_quality=100, minimize_size=False, allow_mixed=False)
+            total += os.path.getsize(path)
+            if a.stills:
+                os.makedirs(a.stills, exist_ok=True)
+                for i, f in enumerate(frames):
+                    f.save(os.path.join(a.stills, f"door_{day:02d}_{kind}_{i:02d}.png"))
+        cache[0.0].save(os.path.join(a.out, f"door_{day:02d}_closed.png"))
+        cache[angles([1.0])[0]].save(os.path.join(a.out, f"door_{day:02d}_opened.png"))
         ambient(a.font, day).save(os.path.join(a.out, f"amb_{day:02d}.png"))
-        total += os.path.getsize(path)
-        if a.stills:
-            os.makedirs(a.stills, exist_ok=True)
-            for i, f in enumerate(frames):
-                f.save(os.path.join(a.stills, f"door_{day:02d}_{i:02d}.png"))
-    n = len(angles)
+    n = len(OPEN_STEPS) + len(CLOSE_STEPS) + 2
     mem = ANIM_W * ANIM_H * 4 * n * (hi - lo + 1) / 1e6
-    print(f"doors: {hi - lo + 1} x {n} frames at {ANIM_W}x{ANIM_H}, {total / 1e6:.2f} MB of WebP, "
-          f"{mem:.0f} MB in Google's memory-footprint count")
+    print(f"doors: {hi - lo + 1} x ({len(OPEN_STEPS)} + {len(CLOSE_STEPS)} frames + 2 stills) at {ANIM_W}x{ANIM_H}, "
+          f"{total / 1e6:.2f} MB of WebP, {mem:.0f} MB in Google's memory-footprint count")
 
 
 if __name__ == "__main__":

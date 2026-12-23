@@ -64,12 +64,17 @@ def door_test(n):
 
 
 def door(n):
-    # Before a tap the animation shows its first frame, the closed door. A tap plays it
-    # once: the door opens, stays open on the picture, then closes, and the first frame
-    # shows again. FIRST_FRAME (not HIDE) keeps the door drawn, so it can be tapped again.
+    # An AnimatedImages container switches to its next animation on every tap, and the
+    # tap plays it. The first is the closing animation, shown as its thumbnail (the
+    # closed door) until the first tap, so taps alternate: open, close, open ...
+    # THUMBNAIL after playing holds each animation's end state: the open door on the
+    # picture, or the closed door. The door stays drawn, so it can always be tapped.
     anim = (f'<PartAnimatedImage name="door_{n:02d}" x="{ANIM_X}" y="{ANIM_Y}" width="{ANIM_W}" height="{ANIM_H}">\n'
-            f'  <AnimationController play="TAP" beforePlaying="FIRST_FRAME" afterPlaying="FIRST_FRAME" />\n'
-            f'  <AnimatedImage resource="door_{n:02d}" format="WEBP" />\n'
+            f'  <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />\n'
+            f'  <AnimatedImages change="TAP">\n'
+            f'    <AnimatedImage resource="door_{n:02d}_close" format="WEBP" thumbnail="door_{n:02d}_closed" />\n'
+            f'    <AnimatedImage resource="door_{n:02d}_open" format="WEBP" thumbnail="door_{n:02d}_opened" />\n'
+            f'  </AnimatedImages>\n'
             f'</PartAnimatedImage>')
     return group(f"day_{n:02d}", "\n".join([
         group(f"door_{n:02d}_active", anim, ambient(0)),
