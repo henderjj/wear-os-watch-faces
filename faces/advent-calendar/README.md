@@ -34,8 +34,8 @@ Long-press the face and tap **Customise**, or use the Galaxy Wearable app on you
 ## Testing the change of day
 You don't have to wait for midnight. On the watch:
 1. Open today's door with a tap and leave it open.
-2. Go to **Settings > General > Date and time**, turn off **Automatic date and time**, and set the date to the next day (for example 24 December if it's the 23rd).
-3. Go back to the face. The new day's door should be closed, and one tap should open it.
+2. Go to **Settings > General > Date and time**, turn off **Automatic date and time**, and set a date that shows a different door. From 1 to 23 December that's the next day. From 24 to 31 December door 24 stays up, so go back a day to 23 December instead.
+3. Go back to the face. That date's door should be closed, and one tap should open it.
 4. Turn **Automatic date and time** back on.
 
 The next real change of door is at midnight on 1 January, from door 24 back to door 1.
