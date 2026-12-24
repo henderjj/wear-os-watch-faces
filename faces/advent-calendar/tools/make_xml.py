@@ -2,8 +2,10 @@
 
 Usage: python3 -I make_xml.py <watchface.xml> <strings.xml>
 
-Today's door is chosen by a Condition with one Compare per door. The tests use the
-numeric [MONTH] and [DAY] with exact matches, and exactly one is true on every date:
+Today's door is chosen with one test per door: a Transform moves today's door onto the
+canvas (the others wait off it), and a Condition picks the always-on outline. The tests
+use the numeric [MONTH] and [DAY] with exact matches, and exactly one is true on every
+date:
 
     door 1    1 December, and January to November (the calendar is waiting to start)
     door n    n December, for n = 2 ... 23
@@ -12,6 +14,7 @@ numeric [MONTH] and [DAY] with exact matches, and exactly one is true on every d
 import json
 import os
 import sys
+from xml.sax.saxutils import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GEN = os.path.join(HERE, "generated")
@@ -63,23 +66,32 @@ def door_test(n):
     return f"[MONTH] == 12 && [DAY] == {n}"
 
 
+OFF_SCREEN = 1000      # x of every door except today's: off the canvas, so it can't be tapped
+
+
 def door(n):
-    # An AnimatedImages container switches to its next animation on every tap, and the
-    # tap plays it. The first is the closing animation, shown as its thumbnail (the
-    # closed door) until the first tap, so taps alternate: open, close, open ...
-    # THUMBNAIL after playing holds each animation's end state: the open door on the
-    # picture, or the closed door. The door stays drawn, so it can always be tapped.
-    anim = (f'<PartAnimatedImage name="door_{n:02d}" x="{ANIM_X}" y="{ANIM_Y}" width="{ANIM_W}" height="{ANIM_H}">\n'
+    """Day n's door. All 24 are always in the scene; every one but today's sits off the
+    canvas. (Inside a Condition, the watch carried the open/closed state over to the next
+    day's door, so the new day started open.) Off the canvas, a door gets no taps, so it
+    is still closed when its day comes.
+
+    An AnimatedImages container switches to its next animation on every tap, and the tap
+    plays it. The first is the closing animation, shown as its thumbnail (the closed
+    door) until the first tap, so taps alternate: open, close, open ... THUMBNAIL after
+    playing holds each animation's end state: the open door on the picture, or the
+    closed door."""
+    return (f'<PartAnimatedImage name="door_{n:02d}" x="{OFF_SCREEN}" y="{ANIM_Y}" width="{ANIM_W}" height="{ANIM_H}">\n'
+            f'  <Transform target="x" value="{escape(f"({door_test(n)}) ? {ANIM_X} : {OFF_SCREEN}")}" />\n'
             f'  <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />\n'
             f'  <AnimatedImages change="TAP">\n'
             f'    <AnimatedImage resource="door_{n:02d}_close" format="WEBP" thumbnail="door_{n:02d}_closed" />\n'
             f'    <AnimatedImage resource="door_{n:02d}_open" format="WEBP" thumbnail="door_{n:02d}_opened" />\n'
             f'  </AnimatedImages>\n'
             f'</PartAnimatedImage>')
-    return group(f"day_{n:02d}", "\n".join([
-        group(f"door_{n:02d}_active", anim, ambient(0)),
-        image(f"amb_{n:02d}", DOOR_X, DOOR_Y, DOOR_W, DOOR_H, ambient(255), alpha=0),
-    ]))
+
+
+def ambient_door(n):
+    return image(f"amb_{n:02d}", DOOR_X, DOOR_Y, DOOR_W, DOOR_H, ambient(255), alpha=0)
 
 
 def hand(tag, res, info, dx=0, dy=0, extra=""):
@@ -121,7 +133,8 @@ c = HANDS["cap"]
 scene = "\n".join([
     image("board", 0, 0, CANVAS, CANVAS, ambient(0)),
     image("amb_markers", 0, 0, CANVAS, CANVAS, ambient(255), alpha=0),
-    condition([(door_test(n), door(n)) for n in range(1, 25)]),
+    group("doors", "\n".join(door(n) for n in range(1, 25)), ambient(0)),
+    condition([(door_test(n), ambient_door(n)) for n in range(1, 25)]),
     clock(),
     seconds(),
     image("cap", CENTER - c["w"] // 2, CENTER - c["h"] // 2, c["w"], c["h"]),

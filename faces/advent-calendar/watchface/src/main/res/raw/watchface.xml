@@ -15,6 +15,201 @@
       <Variant mode="AMBIENT" target="alpha" value="255" />
       <Image resource="amb_markers" />
     </PartImage>
+    <Group name="doors" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <PartAnimatedImage name="door_01" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] &lt; 12 || ([MONTH] == 12 &amp;&amp; [DAY] == 1)) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_01_close" format="WEBP" thumbnail="door_01_closed" />
+          <AnimatedImage resource="door_01_open" format="WEBP" thumbnail="door_01_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_02" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 2) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_02_close" format="WEBP" thumbnail="door_02_closed" />
+          <AnimatedImage resource="door_02_open" format="WEBP" thumbnail="door_02_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_03" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 3) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_03_close" format="WEBP" thumbnail="door_03_closed" />
+          <AnimatedImage resource="door_03_open" format="WEBP" thumbnail="door_03_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_04" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 4) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_04_close" format="WEBP" thumbnail="door_04_closed" />
+          <AnimatedImage resource="door_04_open" format="WEBP" thumbnail="door_04_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_05" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 5) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_05_close" format="WEBP" thumbnail="door_05_closed" />
+          <AnimatedImage resource="door_05_open" format="WEBP" thumbnail="door_05_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_06" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 6) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_06_close" format="WEBP" thumbnail="door_06_closed" />
+          <AnimatedImage resource="door_06_open" format="WEBP" thumbnail="door_06_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_07" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 7) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_07_close" format="WEBP" thumbnail="door_07_closed" />
+          <AnimatedImage resource="door_07_open" format="WEBP" thumbnail="door_07_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_08" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 8) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_08_close" format="WEBP" thumbnail="door_08_closed" />
+          <AnimatedImage resource="door_08_open" format="WEBP" thumbnail="door_08_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_09" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 9) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_09_close" format="WEBP" thumbnail="door_09_closed" />
+          <AnimatedImage resource="door_09_open" format="WEBP" thumbnail="door_09_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_10" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 10) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_10_close" format="WEBP" thumbnail="door_10_closed" />
+          <AnimatedImage resource="door_10_open" format="WEBP" thumbnail="door_10_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_11" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 11) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_11_close" format="WEBP" thumbnail="door_11_closed" />
+          <AnimatedImage resource="door_11_open" format="WEBP" thumbnail="door_11_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_12" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 12) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_12_close" format="WEBP" thumbnail="door_12_closed" />
+          <AnimatedImage resource="door_12_open" format="WEBP" thumbnail="door_12_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_13" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 13) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_13_close" format="WEBP" thumbnail="door_13_closed" />
+          <AnimatedImage resource="door_13_open" format="WEBP" thumbnail="door_13_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_14" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 14) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_14_close" format="WEBP" thumbnail="door_14_closed" />
+          <AnimatedImage resource="door_14_open" format="WEBP" thumbnail="door_14_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_15" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 15) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_15_close" format="WEBP" thumbnail="door_15_closed" />
+          <AnimatedImage resource="door_15_open" format="WEBP" thumbnail="door_15_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_16" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 16) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_16_close" format="WEBP" thumbnail="door_16_closed" />
+          <AnimatedImage resource="door_16_open" format="WEBP" thumbnail="door_16_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_17" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 17) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_17_close" format="WEBP" thumbnail="door_17_closed" />
+          <AnimatedImage resource="door_17_open" format="WEBP" thumbnail="door_17_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_18" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 18) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_18_close" format="WEBP" thumbnail="door_18_closed" />
+          <AnimatedImage resource="door_18_open" format="WEBP" thumbnail="door_18_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_19" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 19) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_19_close" format="WEBP" thumbnail="door_19_closed" />
+          <AnimatedImage resource="door_19_open" format="WEBP" thumbnail="door_19_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_20" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 20) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_20_close" format="WEBP" thumbnail="door_20_closed" />
+          <AnimatedImage resource="door_20_open" format="WEBP" thumbnail="door_20_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_21" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 21) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_21_close" format="WEBP" thumbnail="door_21_closed" />
+          <AnimatedImage resource="door_21_open" format="WEBP" thumbnail="door_21_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_22" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 22) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_22_close" format="WEBP" thumbnail="door_22_closed" />
+          <AnimatedImage resource="door_22_open" format="WEBP" thumbnail="door_22_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_23" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] == 23) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_23_close" format="WEBP" thumbnail="door_23_closed" />
+          <AnimatedImage resource="door_23_open" format="WEBP" thumbnail="door_23_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+      <PartAnimatedImage name="door_24" x="1000" y="119" width="212" height="212">
+        <Transform target="x" value="([MONTH] == 12 &amp;&amp; [DAY] &gt;= 24) ? 92 : 1000" />
+        <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
+        <AnimatedImages change="TAP">
+          <AnimatedImage resource="door_24_close" format="WEBP" thumbnail="door_24_closed" />
+          <AnimatedImage resource="door_24_open" format="WEBP" thumbnail="door_24_opened" />
+        </AnimatedImages>
+      </PartAnimatedImage>
+    </Group>
     <Condition>
       <Expressions>
         <Expression name="c0"><![CDATA[[MONTH] < 12 || ([MONTH] == 12 && [DAY] == 1)]]></Expression>
@@ -43,436 +238,148 @@
         <Expression name="c23"><![CDATA[[MONTH] == 12 && [DAY] >= 24]]></Expression>
       </Expressions>
       <Compare expression="c0">
-        <Group name="day_01" x="0" y="0" width="450" height="450">
-          <Group name="door_01_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_01" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_01_close" format="WEBP" thumbnail="door_01_closed" />
-                <AnimatedImage resource="door_01_open" format="WEBP" thumbnail="door_01_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_01" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_01" />
+        </PartImage>
       </Compare>
       <Compare expression="c1">
-        <Group name="day_02" x="0" y="0" width="450" height="450">
-          <Group name="door_02_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_02" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_02_close" format="WEBP" thumbnail="door_02_closed" />
-                <AnimatedImage resource="door_02_open" format="WEBP" thumbnail="door_02_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_02" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_02" />
+        </PartImage>
       </Compare>
       <Compare expression="c2">
-        <Group name="day_03" x="0" y="0" width="450" height="450">
-          <Group name="door_03_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_03" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_03_close" format="WEBP" thumbnail="door_03_closed" />
-                <AnimatedImage resource="door_03_open" format="WEBP" thumbnail="door_03_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_03" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_03" />
+        </PartImage>
       </Compare>
       <Compare expression="c3">
-        <Group name="day_04" x="0" y="0" width="450" height="450">
-          <Group name="door_04_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_04" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_04_close" format="WEBP" thumbnail="door_04_closed" />
-                <AnimatedImage resource="door_04_open" format="WEBP" thumbnail="door_04_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_04" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_04" />
+        </PartImage>
       </Compare>
       <Compare expression="c4">
-        <Group name="day_05" x="0" y="0" width="450" height="450">
-          <Group name="door_05_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_05" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_05_close" format="WEBP" thumbnail="door_05_closed" />
-                <AnimatedImage resource="door_05_open" format="WEBP" thumbnail="door_05_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_05" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_05" />
+        </PartImage>
       </Compare>
       <Compare expression="c5">
-        <Group name="day_06" x="0" y="0" width="450" height="450">
-          <Group name="door_06_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_06" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_06_close" format="WEBP" thumbnail="door_06_closed" />
-                <AnimatedImage resource="door_06_open" format="WEBP" thumbnail="door_06_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_06" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_06" />
+        </PartImage>
       </Compare>
       <Compare expression="c6">
-        <Group name="day_07" x="0" y="0" width="450" height="450">
-          <Group name="door_07_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_07" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_07_close" format="WEBP" thumbnail="door_07_closed" />
-                <AnimatedImage resource="door_07_open" format="WEBP" thumbnail="door_07_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_07" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_07" />
+        </PartImage>
       </Compare>
       <Compare expression="c7">
-        <Group name="day_08" x="0" y="0" width="450" height="450">
-          <Group name="door_08_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_08" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_08_close" format="WEBP" thumbnail="door_08_closed" />
-                <AnimatedImage resource="door_08_open" format="WEBP" thumbnail="door_08_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_08" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_08" />
+        </PartImage>
       </Compare>
       <Compare expression="c8">
-        <Group name="day_09" x="0" y="0" width="450" height="450">
-          <Group name="door_09_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_09" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_09_close" format="WEBP" thumbnail="door_09_closed" />
-                <AnimatedImage resource="door_09_open" format="WEBP" thumbnail="door_09_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_09" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_09" />
+        </PartImage>
       </Compare>
       <Compare expression="c9">
-        <Group name="day_10" x="0" y="0" width="450" height="450">
-          <Group name="door_10_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_10" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_10_close" format="WEBP" thumbnail="door_10_closed" />
-                <AnimatedImage resource="door_10_open" format="WEBP" thumbnail="door_10_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_10" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_10" />
+        </PartImage>
       </Compare>
       <Compare expression="c10">
-        <Group name="day_11" x="0" y="0" width="450" height="450">
-          <Group name="door_11_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_11" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_11_close" format="WEBP" thumbnail="door_11_closed" />
-                <AnimatedImage resource="door_11_open" format="WEBP" thumbnail="door_11_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_11" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_11" />
+        </PartImage>
       </Compare>
       <Compare expression="c11">
-        <Group name="day_12" x="0" y="0" width="450" height="450">
-          <Group name="door_12_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_12" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_12_close" format="WEBP" thumbnail="door_12_closed" />
-                <AnimatedImage resource="door_12_open" format="WEBP" thumbnail="door_12_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_12" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_12" />
+        </PartImage>
       </Compare>
       <Compare expression="c12">
-        <Group name="day_13" x="0" y="0" width="450" height="450">
-          <Group name="door_13_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_13" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_13_close" format="WEBP" thumbnail="door_13_closed" />
-                <AnimatedImage resource="door_13_open" format="WEBP" thumbnail="door_13_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_13" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_13" />
+        </PartImage>
       </Compare>
       <Compare expression="c13">
-        <Group name="day_14" x="0" y="0" width="450" height="450">
-          <Group name="door_14_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_14" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_14_close" format="WEBP" thumbnail="door_14_closed" />
-                <AnimatedImage resource="door_14_open" format="WEBP" thumbnail="door_14_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_14" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_14" />
+        </PartImage>
       </Compare>
       <Compare expression="c14">
-        <Group name="day_15" x="0" y="0" width="450" height="450">
-          <Group name="door_15_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_15" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_15_close" format="WEBP" thumbnail="door_15_closed" />
-                <AnimatedImage resource="door_15_open" format="WEBP" thumbnail="door_15_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_15" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_15" />
+        </PartImage>
       </Compare>
       <Compare expression="c15">
-        <Group name="day_16" x="0" y="0" width="450" height="450">
-          <Group name="door_16_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_16" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_16_close" format="WEBP" thumbnail="door_16_closed" />
-                <AnimatedImage resource="door_16_open" format="WEBP" thumbnail="door_16_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_16" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_16" />
+        </PartImage>
       </Compare>
       <Compare expression="c16">
-        <Group name="day_17" x="0" y="0" width="450" height="450">
-          <Group name="door_17_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_17" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_17_close" format="WEBP" thumbnail="door_17_closed" />
-                <AnimatedImage resource="door_17_open" format="WEBP" thumbnail="door_17_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_17" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_17" />
+        </PartImage>
       </Compare>
       <Compare expression="c17">
-        <Group name="day_18" x="0" y="0" width="450" height="450">
-          <Group name="door_18_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_18" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_18_close" format="WEBP" thumbnail="door_18_closed" />
-                <AnimatedImage resource="door_18_open" format="WEBP" thumbnail="door_18_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_18" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_18" />
+        </PartImage>
       </Compare>
       <Compare expression="c18">
-        <Group name="day_19" x="0" y="0" width="450" height="450">
-          <Group name="door_19_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_19" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_19_close" format="WEBP" thumbnail="door_19_closed" />
-                <AnimatedImage resource="door_19_open" format="WEBP" thumbnail="door_19_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_19" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_19" />
+        </PartImage>
       </Compare>
       <Compare expression="c19">
-        <Group name="day_20" x="0" y="0" width="450" height="450">
-          <Group name="door_20_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_20" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_20_close" format="WEBP" thumbnail="door_20_closed" />
-                <AnimatedImage resource="door_20_open" format="WEBP" thumbnail="door_20_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_20" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_20" />
+        </PartImage>
       </Compare>
       <Compare expression="c20">
-        <Group name="day_21" x="0" y="0" width="450" height="450">
-          <Group name="door_21_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_21" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_21_close" format="WEBP" thumbnail="door_21_closed" />
-                <AnimatedImage resource="door_21_open" format="WEBP" thumbnail="door_21_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_21" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_21" />
+        </PartImage>
       </Compare>
       <Compare expression="c21">
-        <Group name="day_22" x="0" y="0" width="450" height="450">
-          <Group name="door_22_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_22" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_22_close" format="WEBP" thumbnail="door_22_closed" />
-                <AnimatedImage resource="door_22_open" format="WEBP" thumbnail="door_22_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_22" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_22" />
+        </PartImage>
       </Compare>
       <Compare expression="c22">
-        <Group name="day_23" x="0" y="0" width="450" height="450">
-          <Group name="door_23_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_23" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_23_close" format="WEBP" thumbnail="door_23_closed" />
-                <AnimatedImage resource="door_23_open" format="WEBP" thumbnail="door_23_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_23" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_23" />
+        </PartImage>
       </Compare>
       <Compare expression="c23">
-        <Group name="day_24" x="0" y="0" width="450" height="450">
-          <Group name="door_24_active" x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartAnimatedImage name="door_24" x="92" y="119" width="212" height="212">
-              <AnimationController play="TAP" beforePlaying="THUMBNAIL" afterPlaying="THUMBNAIL" />
-              <AnimatedImages change="TAP">
-                <AnimatedImage resource="door_24_close" format="WEBP" thumbnail="door_24_closed" />
-                <AnimatedImage resource="door_24_open" format="WEBP" thumbnail="door_24_opened" />
-              </AnimatedImages>
-            </PartAnimatedImage>
-          </Group>
-          <PartImage x="150" y="137" width="150" height="176" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255" />
-            <Image resource="amb_24" />
-          </PartImage>
-        </Group>
+        <PartImage x="150" y="137" width="150" height="176" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="amb_24" />
+        </PartImage>
       </Compare>
     </Condition>
     <AnalogClock x="0" y="0" width="450" height="450">

@@ -1,7 +1,7 @@
 """A small renderer for the subset of Watch Face Format used by this watch face.
 
 It reads the generated watchface.xml directly, so previews exercise the real file:
-UserConfigurations (List/Boolean), Condition/Compare/Default, Transform (alpha, angle),
+UserConfigurations (List/Boolean), Condition/Compare/Default, Transform (alpha, angle, x, y),
 Variant (AMBIENT), renderMode MASK clipping, PartImage, PartAnimatedImage and AnalogClock hands.
 
 Animations: by default a PartAnimatedImage shows its beforePlaying state (HIDE draws
@@ -126,6 +126,19 @@ class Sim:
 
     # --- expressions
     def ev(self, expr):
+        expr = expr.strip()
+        # cond ? a : b, at the top level (outside brackets)
+        depth, q = 0, None
+        for i, ch in enumerate(expr):
+            if ch in "([":
+                depth += 1
+            elif ch in ")]":
+                depth -= 1
+            if depth == 0 and ch == "?" and q is None:
+                q = i
+            elif depth == 0 and ch == ":" and q is not None:
+                return self.ev(expr[q + 1:i]) if self.ev(expr[:q]) else self.ev(expr[i + 1:])
+
         def sub(m):
             return str(self.sources[m.group(1)])
         py = re.sub(r"\[([A-Z_0-9]+)\]", sub, expr).replace("&&", " and ").replace("||", " or ")
@@ -146,6 +159,16 @@ class Sim:
         out = img.copy()
         out[..., :3] *= rgb  # multiply (identical to colour-replace on pure-white artwork)
         return out
+
+    def pos(self, el):
+        """x and y of an element, after any Transform of x or y."""
+        x, y = int(el.get("x")), int(el.get("y"))
+        for t in el.findall("Transform"):
+            if t.get("target") == "x":
+                x = int(round(self.ev(t.get("value"))))
+            elif t.get("target") == "y":
+                y = int(round(self.ev(t.get("value"))))
+        return x, y
 
     def attr_alpha(self, el):
         a = float(el.get("alpha", 255))
@@ -187,7 +210,7 @@ class Sim:
     def element(self, el, layer, force=False):
         tag = el.tag
         if tag == "PartImage":
-            x, y, w, h = (int(el.get(k)) for k in ("x", "y", "width", "height"))
+            (x, y), w, h = self.pos(el), int(el.get("width")), int(el.get("height"))
             res = el.find("Image").get("resource")
             self.drawn.append(res)
             ox, oy, oa = self.origin[-1]
@@ -199,7 +222,7 @@ class Sim:
             img = self.tint(el, load(self.d, res, w, h))
             over(layer, img, x, y, a)
         elif tag == "PartAnimatedImage":
-            x, y, w, h = (int(el.get(k)) for k in ("x", "y", "width", "height"))
+            (x, y), w, h = self.pos(el), int(el.get("width")), int(el.get("height"))
             ctl = el.find("AnimationController")
             # An AnimatedImages container switches to its next image on each tap (taken
             # here as: the tap switches, then plays the new image).
@@ -236,7 +259,7 @@ class Sim:
             frames = load_frames(self.d, res, w, h)
             over(layer, self.tint(el, frames[min(frame, len(frames) - 1)]), x, y, a)
         elif tag == "Group":
-            x, y, w, h = (int(el.get(k)) for k in ("x", "y", "width", "height"))
+            (x, y), w, h = self.pos(el), int(el.get("width")), int(el.get("height"))
             ox, oy, oa = self.origin[-1]
             ga = self.attr_alpha(el)
             if not self.draw:

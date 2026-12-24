@@ -3,8 +3,10 @@
 Usage: python3 -I check_face.py <watchface.xml> <drawable_dir> <out_dir>
 
 1. For every day of a normal year and a leap year, checks that each Condition has
-   exactly one true Compare and that the right door is drawn (door 1 from January to
-   1 December, then one door a day, and door 24 from Christmas Eve to New Year's Eve).
+   exactly one true Compare and that the right door is on the canvas (door 1 from
+   January to 1 December, then one door a day, and door 24 from Christmas Eve to New
+   Year's Eve). The other 23 must wait off the canvas, so they get no taps and are
+   still closed when their day comes.
 2. Checks that taps alternate: closed, opening, open, closing, closed.
 3. Writes preview PNGs and contact sheets: sheet.png (key moments), opening.png (the
    door swinging open and shut, frame by frame) and doors.png (every door open).
@@ -17,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..", "..", "tools")))
 import wff_sim  # noqa: E402
-from params import CLOSE_STEPS, OPEN_STEPS, T_FRAME  # noqa: E402
+from params import CANVAS, CLOSE_STEPS, OPEN_STEPS, T_FRAME  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 XML, D, OUT = sys.argv[1:4]
@@ -38,10 +40,14 @@ def check_dates():
                 _, sim = wff_sim.run(XML, D, f"{day.isoformat()}T12:00:00", 0, {}, amb, draw=False)
                 assert all(h == 1 for h in sim.condition_hits), f"{day}: Compares true per Condition {sim.condition_hits}"
                 want = expected_door(day)
-                shown = sorted({r for r, *_ in sim.placed if r.startswith(("door_", "amb_"))
-                                and not r.startswith("amb_markers")})
+                on = sorted({r for r, x, y, a in sim.placed if r.startswith(("door_", "amb_"))
+                             and not r.startswith("amb_markers") and x < CANVAS})
                 exp = [f"amb_{want:02d}"] if amb else [f"door_{want:02d}_closed"]
-                assert shown == exp, f"{day} ambient={amb}: drew {shown}, expected {exp}"
+                assert on == exp, f"{day} ambient={amb}: drew {on}, expected {exp}"
+                if not amb:
+                    # every other door waits off the canvas, where it can't be tapped
+                    off = {r for r, x, y, a in sim.placed if r.startswith("door_") and x >= CANVAS}
+                    assert len(off) == 23, f"{day}: {len(off)} doors off the canvas, expected 23"
                 n += 1
             day += dt.timedelta(days=1)
     print(f"check_face: the right door, and only one, on all {n // 2} dates (active and always-on)")
@@ -53,7 +59,7 @@ def check_taps():
              (2, 1, "door_23_close#1"), (2, None, "door_23_closed"), (3, None, "door_23_opened")]
     for taps, frame, want in cases:
         _, sim = wff_sim.run(XML, D, "2026-12-23T10:08:32", 0, {}, False, draw=False, tapped=taps, anim_frame=frame)
-        shown = [r for r, *_ in sim.placed if r.startswith("door_")]
+        shown = [r for r, x, *_ in sim.placed if r.startswith("door_") and x < CANVAS]
         assert shown == [want], f"after {taps} taps (frame {frame}): drew {shown}, expected {want}"
     print("check_face: taps alternate open and closed")
 
