@@ -4,7 +4,7 @@
 Wear OS installs only Watch Face Format (WFF) faces, which contain no code. So the door is an animated WebP that the watch's renderer plays when you tap it, and the choice of door is a `Condition` on the date. Everything is version 1 of the format.
 
 ## 2. Choosing today's door
-One `Condition` has a `Compare` for each door, using the numeric `[MONTH]` and `[DAY]` with exact matches:
+Each door has a test on the numeric `[MONTH]` and `[DAY]`, with exact matches:
 
 | Door | When |
 |---|---|
@@ -12,7 +12,15 @@ One `Condition` has a `Compare` for each door, using the numeric `[MONTH]` and `
 | 2 to 23 | `[MONTH] == 12 && [DAY] == n` |
 | 24 | `[MONTH] == 12 && [DAY] >= 24` |
 
-WFF draws every true `Compare`, so these are mutually exclusive and cover every date, with no `Default`. `tools/check_face.py` checks every day of 2026 and of the leap year 2028, active and always-on, and fails if any `Condition` has other than one true `Compare` or the wrong door is drawn.
+Exactly one test is true on every date.
+
+**All 24 doors are always in the scene**, and each one's position is set by a `Transform`: `x` is the door's place when its test is true, and 1000 (off the canvas) otherwise. Version 1.1.0 put the doors in a `Condition` instead, and on the watch the open or closed state carried over at midnight: door 24 appeared open after door 23 was left open. A door off the canvas can't be tapped, so it's still closed when its day comes.
+
+Each door keeps its own state while the face is loaded, so a door left open is still open the next time its day comes round: door 1 if it was opened in November, or any door a year later. Reloading the face (switching faces, reinstalling or restarting the watch) closes them all.
+
+The always-on outlines (`amb_NN.png`) are still chosen by a `Condition`. WFF draws every true `Compare`, so the tests are mutually exclusive and cover every date, with no `Default`.
+
+`tools/check_face.py` checks every day of 2026 and of the leap year 2028, active and always-on. It fails if any `Condition` has other than one true `Compare`, the wrong door is on the canvas, or any of the other 23 is not off it.
 
 ## 3. The door
 WFF v1 has no variables, so a tap can't flip a stored "open" flag. What it does have is `AnimatedImages`: a container of animations that switches to the next one on every tap. Each door is a `PartAnimatedImage` holding two:
@@ -38,7 +46,7 @@ The documentation doesn't say whether a tap switches and then plays the new anim
 **Memory.** Google's memory-footprint check counts every frame of every animation (width × height × 4 bytes), including all 24 days even though only one shows. Each day has 12 animation frames and 2 thumbnails: 212 × 212 × 4 × 14 × 24 ≈ 60 MB, under the 100 MB active-mode limit. The box size, frame list and timing are in `params.py`, and `door.py` prints the total. Check it before adding frames or making the door bigger.
 
 ## 4. Layers
-From the back: `board.png` (the calendar, with the hour markers), today's door, the hour and minute hands with their shadows, the second hand (inside a `BooleanConfiguration`), and the holly cap.
+From the back: `board.png` (the calendar, with the hour markers), the doors (today's on the canvas), the hour and minute hands with their shadows, the second hand (inside a `BooleanConfiguration`), and the holly cap.
 
 The board is drawn sharp, blurred, and blended by distance from the centre: sharp around today's door and soft and slightly darker towards the edge, like a camera focused on one door. The neighbouring doors are fixed, so their numbers are blurred enough not to compete with today's.
 
@@ -60,8 +68,7 @@ To change a picture, edit its function in `pictures.py` and rebuild. To change t
 
 ## 6. Things to check on the watch
 The simulator follows the documentation, but these can only be confirmed on a real watch:
-- the first tap opens the door and it stays open, and the next tap closes it
-- the door stays in whichever state you left it when the screen dims and wakes (it may reset to closed)
-- the door changes at midnight
+- each new day's door starts closed even if the day before was left open (see the README for testing it by changing the watch's date)
+- the door stays in whichever state you left it when the screen dims and wakes
 
 If something fails, capture `logcat` as described in [docs/install-on-galaxy-watch.md](../../docs/install-on-galaxy-watch.md).
